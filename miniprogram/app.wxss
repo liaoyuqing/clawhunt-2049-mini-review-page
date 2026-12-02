@@ -1,0 +1,12 @@
+page {
+  background: #f3f6f6;
+  color: #1a1f21;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  --td-brand-color: #0f766e;
+  --td-brand-color-active: #115e59;
+  --td-brand-color-disabled: #99bdb8;
+  --td-primary-color: #0f766e;
+  --td-button-primary-bg-color: #0f766e;
+  --td-radio-checked-color: #0f766e;
+  --td-checkbox-checked-color: #0f766e;
+}

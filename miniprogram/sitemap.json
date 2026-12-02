@@ -1,0 +1,4 @@
+{
+  "desc": "课程评价页不参与微信搜索索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

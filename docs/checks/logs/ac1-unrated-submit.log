@@ -1,0 +1,5 @@
+state=editable overallRating=0
+submitEnabled=false
+submitResult.ok=false message=请先选择总体评分
+POST /reviews/{id} requests=0
+note=未选总体评分时页面不发提交请求，按钮保持禁用

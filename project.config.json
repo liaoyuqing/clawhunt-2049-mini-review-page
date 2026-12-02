@@ -1,0 +1,86 @@
+{
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "clawhunt-2049-mini-review-page",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "review-default",
+          "pathName": "pages/academy/review/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "review-editable",
+          "pathName": "pages/academy/review/index",
+          "query": "dev=state:editable",
+          "scene": null
+        },
+        {
+          "name": "review-readonly",
+          "pathName": "pages/academy/review/index",
+          "query": "dev=state:readonly",
+          "scene": null
+        },
+        {
+          "name": "review-closed",
+          "pathName": "pages/academy/review/index",
+          "query": "dev=state:closed",
+          "scene": null
+        },
+        {
+          "name": "review-filled",
+          "pathName": "pages/academy/review/index",
+          "query": "dev=fill:full",
+          "scene": null
+        },
+        {
+          "name": "review-maxtext",
+          "pathName": "pages/academy/review/index",
+          "query": "dev=fill:maxtext",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

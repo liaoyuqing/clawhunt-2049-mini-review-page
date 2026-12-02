@@ -1,0 +1,6 @@
+inputs=301 chars
+accepted300.count=300 rejected=false
+input301.count=300 rejected=true rejectedChars=1
+controller.textAfter301.length=300
+counter.before=300/300 warning.before=(none)
+counter.after=300/300 warning.after=最多 300 字，已拦截 1 个字

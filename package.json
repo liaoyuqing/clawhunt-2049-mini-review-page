@@ -1,0 +1,22 @@
+{
+  "name": "clawhunt-2049-mini-review-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台 · 小程序课程评价页 pages/academy/review（S6-ACAD-043）",
+  "scripts": {
+    "test": "vitest run --reporter=verbose",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "evidence": "node scripts/check-evidence.mjs",
+    "reverse-control": "node scripts/reverse-control.mjs",
+    "verify": "npm run typecheck && npm run test && npm run evidence"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "miniprogram-api-typings": "4.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

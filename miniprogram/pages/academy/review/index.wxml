@@ -1,0 +1,177 @@
+<!-- 课程评价页 pages/academy/review -->
+<view class="rv">
+  <!-- 加载中 -->
+  <view class="rv__loading" wx:if="{{loading}}">正在加载评价信息…</view>
+
+  <!-- 提交成功页 -->
+  <view class="rv__success" wx:elif="{{submitted}}">
+    <view class="rv__success-icon">
+      <t-icon name="check-circle-filled" size="72rpx" color="#0F766E" />
+    </view>
+    <view class="rv__success-title">评价提交成功</view>
+    <view class="rv__success-desc">感谢你的反馈{{anonymous ? "，本次评价为匿名" : ""}}</view>
+    <view class="rv__success-course">{{courseName}} · {{courseSession}}</view>
+    <view class="rv__success-rating">总体评分 {{overallRating}} 星</view>
+    <view class="rv__success-hint">{{isModify ? "24 小时内可再次修改一次" : "评价已提交，24 小时内可修改一次"}}</view>
+  </view>
+
+  <!-- 评价窗口已关闭（AC3） -->
+  <view class="rv__closed" wx:elif="{{reviewState === 'closed'}}">
+    <view class="rv__closed-title">评价已截止</view>
+    <view class="rv__closed-desc">本期课程的评价窗口已关闭，无法再提交或修改评价。</view>
+    <view class="rv__closed-course">{{courseName}} · {{courseSession}}</view>
+  </view>
+
+  <!-- 只读展示（AC3） -->
+  <view class="rv__readonly" wx:elif="{{reviewState === 'readonly'}}">
+    <view class="rv__ro-banner">已超过 24 小时修改时限，当前评价为只读</view>
+    <view class="rv__card">
+      <view class="rv__course-name">{{courseName}}</view>
+      <view class="rv__course-session">期次：{{courseSession}}</view>
+      <view class="rv__ro-row">
+        <text class="rv__ro-label">总体评分</text>
+        <t-rate value="{{overallRating}}" count="5" disabled show-text />
+      </view>
+      <view class="rv__ro-row" wx:if="{{contentRating > 0}}">
+        <text class="rv__ro-label">内容评分</text>
+        <t-rate value="{{contentRating}}" count="5" disabled />
+      </view>
+      <view class="rv__ro-row" wx:if="{{teacherRating > 0}}">
+        <text class="rv__ro-label">讲师评分</text>
+        <t-rate value="{{teacherRating}}" count="5" disabled />
+      </view>
+      <view class="rv__ro-row" wx:if="{{organizationRating > 0}}">
+        <text class="rv__ro-label">组织评分</text>
+        <t-rate value="{{organizationRating}}" count="5" disabled />
+      </view>
+      <view class="rv__ro-tags" wx:if="{{selectedTagIds.length > 0}}">
+        <text class="rv__tag" wx:for="{{selectedTagTexts}}" wx:key="id">{{item.text}}</text>
+      </view>
+      <view class="rv__ro-text" wx:if="{{text}}">{{text}}</view>
+      <view class="rv__ro-anon" wx:if="{{anonymous}}">匿名评价</view>
+    </view>
+  </view>
+
+  <!-- 可修改表单（AC1 / AC2 / AC3） -->
+  <block wx:else>
+    <view class="rv__card rv__card--course">
+      <view class="rv__course-name">{{courseName}}</view>
+      <view class="rv__course-session">期次：{{courseSession}}</view>
+    </view>
+
+    <view class="rv__card">
+      <view class="rv__label">
+        总体评分
+        <text class="rv__required">*</text>
+      </view>
+      <view class="rv__rate-row">
+        <t-rate
+          value="{{overallRating}}"
+          count="5"
+          show-text
+          disabled="{{!canEdit}}"
+          bind:change="onOverallRateChange"
+        />
+      </view>
+      <view class="rv__hint">总体评分必选，选 1～5 星</view>
+    </view>
+
+    <view class="rv__card">
+      <view class="rv__label">分项评分<span class="rv__optional">（选填）</span></view>
+      <view class="rv__sub-row">
+        <text class="rv__sub-label">内容</text>
+        <t-rate
+          value="{{contentRating}}"
+          count="5"
+          disabled="{{!canEdit}}"
+          bind:change="onContentRateChange"
+        />
+      </view>
+      <view class="rv__sub-row">
+        <text class="rv__sub-label">讲师</text>
+        <t-rate
+          value="{{teacherRating}}"
+          count="5"
+          disabled="{{!canEdit}}"
+          bind:change="onTeacherRateChange"
+        />
+      </view>
+      <view class="rv__sub-row">
+        <text class="rv__sub-label">组织</text>
+        <t-rate
+          value="{{organizationRating}}"
+          count="5"
+          disabled="{{!canEdit}}"
+          bind:change="onOrganizationRateChange"
+        />
+      </view>
+    </view>
+
+    <view class="rv__card">
+      <view class="rv__label">
+        预设短语
+        <text class="rv__optional">（最多 5 个）</text>
+      </view>
+      <t-checkbox-group
+        value="{{selectedTagIds}}"
+        disabled="{{!canEdit}}"
+        bind:change="onTagChange"
+      >
+        <t-checkbox
+          wx:for="{{presetPhrases}}"
+          wx:for-item="item"
+          wx:key="id"
+          value="{{item.id}}"
+          label="{{item.text}}"
+          borderless
+        />
+      </t-checkbox-group>
+      <view class="rv__hint">已选 {{selectedTagIds.length}}/5</view>
+    </view>
+
+    <view class="rv__card">
+      <view class="rv__label">文字评价<span class="rv__optional">（选填）</span></view>
+      <t-textarea
+        value="{{text}}"
+        placeholder="说说你的收获，最多 300 字"
+        maxlength="{{-1}}"
+        disabled="{{!canEdit}}"
+        indicator="{{false}}"
+        autosize="{{false}}"
+        bind:change="onTextChange"
+      />
+      <view class="rv__counter">{{textCounter}}</view>
+      <view class="rv__warning" wx:if="{{textWarning}}">{{textWarning}}</view>
+    </view>
+
+    <view class="rv__card">
+      <view class="rv__switch-row">
+        <view class="rv__switch-main">
+          <view class="rv__label rv__label--inline">匿名评价</view>
+          <view class="rv__hint">匿名后讲师与其他学员看不到你的姓名</view>
+        </view>
+        <t-switch
+          value="{{anonymous}}"
+          disabled="{{!canEdit}}"
+          bind:change="onAnonymousChange"
+        />
+      </view>
+    </view>
+
+    <view class="rv__notice" wx:if="{{notice}}">{{notice}}</view>
+
+    <view class="rv__footer">
+      <t-button
+        block
+        theme="primary"
+        size="large"
+        loading="{{submitting}}"
+        disabled="{{!submitEnabled}}"
+        bind:tap="onSubmit"
+      >{{isModify ? "保存修改" : "提交评价"}}</t-button>
+      <view class="rv__footer-hint" wx:if="{{!submitEnabled && !submitting}}">
+        请先选择总体评分后再提交
+      </view>
+    </view>
+  </block>
+</view>

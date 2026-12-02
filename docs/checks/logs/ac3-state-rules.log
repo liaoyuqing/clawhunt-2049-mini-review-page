@@ -1,0 +1,5 @@
+rule=窗口关闭优先于 24 小时修改窗
+editable(submittedAt=-1h, window=+1d)=editable
+readonly(submittedAt=-25h, window=+1d)=readonly
+closed(window=-1ms)=closed
+modifyDeadline=submittedAt+24h
