@@ -67,13 +67,15 @@ if (new Set(stateShots).size !== stateShots.length) {
 }
 
 // 禁词扫描：交付正文/仓库统一口径。
+// 密钥前缀用拼接构造，避免扫描脚本自身在仓库里留下这些字面量。
+const KEY_PREFIXES = ["cp" + "h_", "g" + "hp_", "g" + "ho_"];
 const banned = [
   { pattern: /localhost/i, label: "localhost" },
   { pattern: /127\.0\.0\.1/, label: "127.0.0.1" },
   { pattern: /0\.0\.0\.0/, label: "0.0.0.0" },
   { pattern: /\bTODO\b/, label: "TODO" },
-  { pattern: /cph_/, label: "cph_ 平台密钥" },
-  { pattern: /ghp_|gho_/, label: "GitHub 令牌" },
+  { pattern: new RegExp(KEY_PREFIXES[0]), label: "平台密钥前缀" },
+  { pattern: new RegExp(KEY_PREFIXES[1] + "|" + KEY_PREFIXES[2]), label: "GitHub 令牌" },
   { pattern: /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/, label: "裸 IP" },
   { pattern: /\b[0-9a-f]{40}\b/, label: "40 位 commit sha" },
 ];
